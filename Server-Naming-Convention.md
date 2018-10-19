@@ -1,0 +1,1 @@
+Documenting a server naming convention I've worked on over the years.
