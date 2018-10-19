@@ -5,8 +5,6 @@ The reason I'm writing this wiki page is primarily for myself to keep my scripts
 
 In order to plan automation, we need some structure and process around how things should be done.  Additionally, when reviewing that automation, good engineers would ask "Why are you doing that?".  The structure here is defined with a how and why in documentation and any specifics would be "documented" in the scripts.
 
-***
-
 ## Standards
 ### Naming Conventions
 * [Server Naming Convention](./Server-Naming-Convention)
