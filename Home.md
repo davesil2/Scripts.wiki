@@ -22,4 +22,3 @@ In order to plan automation, we need some structure and process around how thing
 * [MySQL Server Installation](./MySQL-Server-Installation)
 * [MySQL Server Configuration](./MySQL-Server-Configuration)
 * [XtraDB Cluster Configuration](./XtraDB-Cluster-Configuration)
-* [IIS Server Installation](./IIS-Server-Installation)
