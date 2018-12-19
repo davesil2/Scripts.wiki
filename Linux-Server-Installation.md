@@ -53,7 +53,7 @@ Most of the physical systems configuration should be reflect the same as a Virtu
 ## Install Common Packages
 After a minimal install of CentOS, there are very few packages available to be used.  Below are the starting packages needed for typically system usage.
 
-    yum install nano bind-utils openssh-clients lsof zip unzip cifs-utils nfs-utils pciutils wget sg3_utils ntp epel-release mlocate perl yum-utils yum-cron yum-plugin-security open-vm-tools​
+    yum install nano bind-utils openssh-clients lsof zip unzip cifs-utils nfs-utils pciutils wget sg3_utils ntp epel-release mlocate perl yum-utils yum-cron yum-plugin-security open-vm-tools​ net-snmp
 
 Package Name | Package Description
 ------------ | -------------------
@@ -162,7 +162,8 @@ There are a number of ways to join a Linux Machine to a windows domain.  Among t
 PBIS is a commercial package that offers a free edition that is sufficient for joining the domain and performing most functions.
  
     #Install Repo
-    ​wget -O /etc/yum.repos.d/pbiso.repo http://repo.pbis.beyondtrust.com/yum/pbiso.repo ​​​yum install pbis-open -y
+    ​wget http://repo.pbis.beyondtrust.com/yum/pbiso.repo ​​​-O /etc/yum.repos.d/pbiso.repo
+    yum install pbis-open -y
     
     #Configure Defaults
     /opt/pbis/bin/config AssumeDefaultDomain true
