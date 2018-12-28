@@ -94,6 +94,7 @@ The CreatorOwner Permission should be removed and Users should be limited to Rea
     $Acl.RemoveAccessRule($Acl.Access | Where{$_.IdentityReference -like "*Users*" -and $_.FileSystemRights -notlike '*Read*'}
     $Acl | Set-ACL C:\​
 
+The permissions should looks similar to below:
 
     //NTFS Permissions Desired State
 <img src='https://github.com/davesil2/Scripts/blob/master/images/Windows%20Server%20Installation%20-%20NTFS%20Permissions.png' width='640' height='422'>
