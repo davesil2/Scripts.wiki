@@ -71,7 +71,8 @@ Separate Switches - No LACP or Virtual Port Channel capable | ​Switch Independ
     New-NetIPAddress -IPAddress (ipaddress) -DefaultGateway (gateway) -PrefixLength (CIDR Net Mask) -InterfaceAlias (lbfo nic name above)
 
 ​**Method using GUI**
-//screen shots needed here
+
+    //screen shots needed here
 
 When configuring the network adapter with a VLAN ID, the switch port(s) should be configured as tagged.  The Virtual Adapter is assigned the VLAN ID and uses the Physical NIC's to transport information to the network.  This creates a lot of flexibility because additional network can be quickly created on the server by simply creating a new LBFO Team Nic
 
@@ -92,6 +93,7 @@ The CreatorOwner Permission should be removed and Users should be limited to Rea
     $Acl.RemoveAccessRule($Acl.Access | Where{$_.IdentityReference -like "*Creator*"})
     $Acl.RemoveAccessRule($Acl.Access | Where{$_.IdentityReference -like "*Users*" -and $_.FileSystemRights -notlike '*Read*'}
     $Acl | Set-ACL C:\​
+
 
     //NTFS Permissions Desired State
 <img src='https://github.com/davesil2/Scripts/blob/master/images/Windows%20Server%20Installation%20-%20NTFS%20Permissions.png' width='640' height='422'>
