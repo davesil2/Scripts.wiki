@@ -128,7 +128,9 @@ There are several different ways of installing Windows updates for 2012 and 2016
 * PowerShell (must be on the server to execute the download and update part - remote does not work)
 
 Using sconfig, the screens would look something like this:
+
     //Picture of sConfig
+<img src='https://github.com/davesil2/Scripts/blob/master/images/Windows%20Server%20Install%20-%20sconfig.png' width='540' height='275'>
 
 Control Panel Update follows the standard process:​
 
