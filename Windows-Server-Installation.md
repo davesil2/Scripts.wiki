@@ -42,7 +42,8 @@ These can be installed with the Server Manager GUI or Powershell.  The ISO for W
     Add-WindowsFeature NET-Framework-Core,Net-Framework-45-Core,SNMP-Service,RSAT-SNMP
 
 **Server Manger**
-   //picture for Server Manager
+   
+    //picture for Server Manager
 
 After the base OS is installed, the default Local Administrator password should be assigned and then move on to the Standard Settings.
 
