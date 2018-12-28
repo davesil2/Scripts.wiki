@@ -80,6 +80,7 @@ When configuring the network adapter with a VLAN ID, the switch port(s) should b
 ## Standard Settings
 After installing Windows, there are several settings that are not easily managed through GPO that should be set for the OS.  All other settings should be generally managed by GPO settings.  The settings that should be configured are:
 
+
 ​* NTFS permissions - C:\ Drive
 * Page File Size
 * Windows Updates
