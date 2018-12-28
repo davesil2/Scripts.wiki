@@ -86,7 +86,15 @@ After installing Windows, there are several settings that are not easily managed
 
 The default for OS's on any new Drive is to include more access to the root of the C:\ Drive for users than is necessary.  The two permissions that are applied for this are CreatorOwner and Users (applied to sub folders).  This setting affords users to create folders and when the folder is created they have full permissions at the root of the C:\ Drive.
 
-    //Picture here
+The CreatorOwner Permission should be removed and Users should be limited to Read and Execute access at the root of C:\.  In order to do that the following should be executed.
+
+    $Acl = Get-ACL C:\
+    $Acl.RemoveAccessRule($Acl.Access | Where{$_.IdentityReference -like "*Creator*"})
+    $Acl.RemoveAccessRule($Acl.Access | Where{$_.IdentityReference -like "*Users*" -and $_.FileSystemRights -notlike '*Read*'}
+    $Acl | Set-ACL C:\​
+
+    //NTFS Permissions Desired State
+<img src='https://github.com/davesil2/Scripts/blob/master/images/Windows%20Server%20Installation%20-%20NTFS%20Permissions.png' width='640' height='422'>
 
 **Page File Size**
 
@@ -103,18 +111,10 @@ Windows is set to automatically configure the Page File size for you by default.
 
 ​Likewise you can also make change to the page file in the System Properties as show below:
 
-    //Picutures to change PageFile
+    //Pictures to change PageFile
+<img src='https://github.com/davesil2/Scripts/blob/master/images/Windows%20Server%20Installation%20-%20Page%20File.png' width='356' height='467'>
 
-The CreatorOwner Permission should be removed and Users should be limited to Read and Execute access at the root of C:\.  In order to do that the following should be executed.
-
-    $Acl = Get-ACL C:\
-    $Acl.RemoveAccessRule($Acl.Access | Where{$_.IdentityReference -like "*Creator*"})
-    $Acl.RemoveAccessRule($Acl.Access | Where{$_.IdentityReference -like "*Users*" -and $_.FileSystemRights -notlike '*Read*'}
-    $Acl | Set-ACL C:\​
-
-​​Likewise you can also make the changes in the Windows Explorer with the following steps:
-
-    //Pictures of steps for NTFS Permissions
+​​Likewise you can also make the changes in the Windows Explorer with updating from Server Properties as shown in the desired state picture.
 
 ​**Windows Updates​​**
 
