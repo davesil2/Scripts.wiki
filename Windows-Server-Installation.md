@@ -162,3 +162,56 @@ One package that is advantageous to have on Windows Servers is the latest Window
 
 ## Post Deployment GPO Settings
 In many cases GPO settings will have some organization specific configuration that is necessary.  However, there are a number of GPO Settings that are either good practice and or nice to have.  In conjunction to detailing below the settings and their values, the you can also grab the GPO objects as broken out in this document.
+
+### Computer Configuration
+GPO Path | Name | Setting | Explanation
+-------- | ---- | ------- | -----------
+\Control Panel\Personalization | Force a specific default lock screen image | Enabled | Value: \\\domain.local\netlogon\programs\dark-blue-gray-background.jpg
+\Network\Background Intelligent Transfer Service (BITS) | Limit the maximum network bandwidth for BITS background transfers | Disabled | 
+\Network\Network Connections | Do not show the "local access only" network icon | Enabled | 
+\Network\SNMP | Specify communities | Enabled | Value: <SNMP Community>
+\Network\SNMP | Specify permitted managers | Enabled | Value: <SNMP Server IP>
+\Network\TCPIP Settings\IPv6 Transition Technologies | Set 6to4 State | Disabled | 
+\Network\TCPIP Settings\IPv6 Transition Technologies | Set IP-HTTPS State | Disabled | 
+\Network\TCPIP Settings\IPv6 Transition Technologies | Set ISATAP State | Disabled | 
+\Network\TCPIP Settings\IPv6 Transition Technologies | Set Teredo State | Disabled | 
+\System\Filesystem\NTFS | Enable NTFS pagefile encryption | Disabled | 
+\System\Filesystem\NTFS | Do not allow compression on all NTFS volumes | Enabled | 
+\System\Filesystem\NTFS | Do not allow encryption on all NTFS volumes | Enabled | 
+\System\Logon | Show first sign-in animation  | Disabled | 
+\System\Logon | Turn off Windows Startup sound | Enabled | 
+\System\Logon | Do not display the Getting Started welcome screen at logon | Enabled | 
+\System\Power Management | Specify a custom active power plan | Enabled | Value: 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c
+\System\Power Management | Select an active power plan | Enabled | Value: High Performance Plan
+\System\Remote Assistance | Configure Offer Remote Assistance | Disabled | 
+\System\Server Manager | Do not display Initial Configuration Tasks window automatically at logon | Enabled | 
+\System\Server Manager | Do not display Server Manager automatically at logon | Enabled | 
+\System\User Profiles | Delete user profiles older than a specified number of days on system restart | Enabled | Value: 60
+\Windows Components\AutoPlay Policies | Turn off Autoplay | Enabled | Value: All Drives
+\Windows Components\Edge UI | Disable help tips | Enabled | 
+\Windows Components\Remote Desktop Services\Remote Desktop Session Host\Connections | Allow users to connect remotely by using Remote Desktop Services | Enabled | 
+\Windows Components\Remote Desktop Services\Remote Desktop Session Host\Device and Resource Redirection | Allow audio and video playback redirection | Disabled | 
+\Windows Components\Remote Desktop Services\Remote Desktop Session Host\Device and Resource Redirection | Allow audio recording redirection | Disabled | 
+\Windows Components\Remote Desktop Services\Remote Desktop Session Host\Device and Resource Redirection | Do not allow COM port redirection | Enabled |
+\Windows Components\Remote Desktop Services\Remote Desktop Session Host\Device and Resource Redirection | Do not allow LPT port redirection | Enabled | 
+\Windows Components\Remote Desktop Services\Remote Desktop Session Host\Remote Session Environment | Remove "Disconnect" option from Shut Down dialog | Enabled | 
+\Windows Components\Remote Desktop Services\Remote Desktop Session Host\Remote Session Environment | Remove Windows Security item from Start menu | Enabled | 
+\Windows Components\Remote Desktop Services\Remote Desktop Session Host\Security | Set client connection encryption level | Enabled | Value: High Level
+\Windows Components\Windows Calendar | Turn off Windows Calendar | Enabled | 
+\Windows Components\Windows Logon Options | Display information about previous logons during user logon | Disabled | 
+\Windows Components\Windows Mail | Turn off the communities features | Enabled | 
+\Windows Components\Windows Mail | Turn off Windows Mail application | Enabled | 
+\Windows Components\Windows PowerShell | Turn on Script Execution | Enabled | Value: Allow all Scripts
+\Windows Components\Windows Remote Management (WinRM)\WinRM Client | Allow CredSSP authentication | Enabled | 
+\Windows Components\Windows Remote Management (WinRM)\WinRM Service | Allow unencrypted traffic | Disabled |
+\Windows Components\Windows Remote Management (WinRM)\WinRM Service | Allow remote server management through WinRM | Enabled | Value: IPv4 = *, IPv6 = <empty>
+\Windows Components\Windows Remote Shell | Specify maximum amount of memory in MB per Shell | Enabled | Value: 750
+\Windows Components\Windows Update | Configure Automatic Updates | Disabled | 
+\Windows Components\Windows Update | Specify intranet Microsoft update service location | Disabled | 
+\Windows Components\Windows Update | Allow non-administrators to receive update notifications | Disabled | 
+\Windows Components\Windows Update | Allow Automatic Updates immediate installation | Disabled | 
+\Windows Components\Windows Update | Turn on recommended updates via Automatic Updates | Disabled | 
+\Windows Components\Windows Update | Reschedule Automatic Updates scheduled installations | Disabled | 
+\Windows Components\Windows Update | Do not display 'Install Updates and Shut Down' option in Shut Down Windows dialog box | Enabled | 
+\Windows Components\Windows Update | Do not adjust default option to 'Install Updates and Shut Down' in Shut Down Windows dialog box | Enabled | 
+\Windows Components\Windows Update | Automatic Updates detection frequency | Disabled | 
