@@ -100,38 +100,38 @@ $Array += New-Object psobject -Property @{
 
 foreach ($Server -in $array) {
     New-VMfromTemplate -vCenterFQDN $Server.vCenterFQDN `
-   -vCenterCreds $Server.vCenterCreds `
-   -vCenterCluster $Server.vCenterCluster `
-   -vCenterDatastore $Server.vCenterDataStore `
-   -ServerName $Server.ServerName `
-   -ServerIPAddressCIDR $Server.ServerIPAddressCIDR `
-   -vCenterTemplate $Server.vCenterTemplate `
-   -vCenterCustomizationSpec $Server.vCenterCustomizationSpec
+      -vCenterCreds $Server.vCenterCreds `
+      -vCenterCluster $Server.vCenterCluster `
+      -vCenterDatastore $Server.vCenterDataStore `
+      -ServerName $Server.ServerName `
+      -ServerIPAddressCIDR $Server.ServerIPAddressCIDR `
+      -vCenterTemplate $Server.vCenterTemplate `
+      -vCenterCustomizationSpec $Server.vCenterCustomizationSpec
 
-Add-VMtoDomain -vCenterFQDN $Server.vCenterFQDN `
-   -vCenterCreds $Server.vCenterCreds `
-   -DomainCreds $Server.DomainCreds `
-   -ServerName $Server.ServerName `
-   -ServerOSCreds $Server.ServerOSCreds `
-   -ADGroupAdminMembers $Server.ADGroupAdminMembers `
-   -ADServerOUPath $Server.ADServerOUPath `
-   -ADGroupOUPath $Server.ADGroupOUPath
+   Add-VMtoDomain -vCenterFQDN $Server.vCenterFQDN `
+      -vCenterCreds $Server.vCenterCreds `
+      -DomainCreds $Server.DomainCreds `
+      -ServerName $Server.ServerName `
+      -ServerOSCreds $Server.ServerOSCreds `
+      -ADGroupAdminMembers $Server.ADGroupAdminMembers `
+      -ADServerOUPath $Server.ADServerOUPath `
+      -ADGroupOUPath $Server.ADGroupOUPath
 
-Add-DisktoVM -vCenterFQDN $Server.vCenterFQDN `
-   -vCenterCreds $Server.vCentercreds `
-   -DomainCreds $Server.DomainCreds `
-   -ServerName $Server.ServerName `
-   -ServerDiskPath $Server.ServerDiskPath `
-   -ServerDiskSizeGB $Server.ServerDiskSizeGB `
+   Add-DisktoVM -vCenterFQDN $Server.vCenterFQDN `
+      -vCenterCreds $Server.vCentercreds `
+      -DomainCreds $Server.DomainCreds `
+      -ServerName $Server.ServerName `
+      -ServerDiskPath $Server.ServerDiskPath `
+      -ServerDiskSizeGB $Server.ServerDiskSizeGB `
 
-New-SSLCertificate -Name $Server.ServerName `
-   -Template $Server.Template `
-   -Organization $Server.Organization
+   New-SSLCertificate -Name $Server.ServerName `
+      -Template $Server.Template `
+      -Organization $Server.Organization
 
-Enable-WSMANwithSSL -ServerName $Server.ServerName `
-   -ServerCreds $Server.ServerOSCreds `
-   -PathtoPFXFile $Server.PathtoPFXFile `
-   -PFXPassword $Server.PFXPassword
+   Enable-WSMANwithSSL -ServerName $Server.ServerName `
+      -ServerCreds $Server.ServerOSCreds `
+      -PathtoPFXFile $Server.PathtoPFXFile `
+      -PFXPassword $Server.PFXPassword
 }
 
 ```
