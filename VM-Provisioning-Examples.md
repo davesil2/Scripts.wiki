@@ -4,7 +4,9 @@ Check the function help for more details.  This is intended as a quick help to w
 
 ## Simple Server Provisioning
 
-```
+The example below is simply creating a VM, Joining the Domain, Adding a Data Disk, Setting up WSMAN with SSL
+
+```Powershell
 $vCenterCreds = (Get-Credential 'administrator@domain.local')
 $ServerOSCreds = (Get-Credential 'administrator')
 $DomainCreds = (Get-Credential 'administrator@domain.local')
@@ -46,7 +48,9 @@ Enable-WSMANwithSSL -ServerName 'SERVER01' `
 
 ## Multiple Servers Provisioning
 
-```
+The example below is similar to the Simple Server Provisioning with the addition of doing this for 2 differen servers.
+
+```Powershell
 $vCenterCreds = (Get-Credential 'administrator@domain.local')
 $ServerOSCreds = (Get-Credential 'administrator')
 $DomainCreds = (Get-Credential 'administrator@domain.local')
@@ -130,5 +134,5 @@ Enable-WSMANwithSSL -ServerName $Server.ServerName `
    -PFXPassword $Server.PFXPassword
 }
 
-
 ```
+
