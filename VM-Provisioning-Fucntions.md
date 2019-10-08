@@ -5,6 +5,10 @@ The functions in this ps1 script are designed to be modular and reuable.  The fu
 * New-VMfromTemplate
 * Add-VMtoDomain
 * Add-DisktoVM
+* New-SSLCertificate
+* Enable-WSMANwithSSL
+
+Each function is separated to allow segmented automation as needed.  See [VM Provisioning Examples](./VM-provisioning-Examples.md)
 
 ## New-VMfromTemplate Function
 
@@ -87,3 +91,20 @@ This may seem like a novelty but can be helpful when identifying network adapter
 ## Add-DisktoVM Function
 
 As the name indicates, this will add a disk to a VM.  Certainly not a difficult task.  However, it does require interaction with the operating system as well as vCenter.  This function combines those into one command and includes cleanup of permissions on the disk.
+
+## New-SSLCertificate Function
+
+This function will create all of the certificate files needed:
+
+* Private Key
+* Certificate Request (CSR)
+* Signed Certificate (from CA or Self)
+* PFX/PKCS12 File with password
+
+The output can then be used as needed.  Enable-WSMANwithSSL uses the PFX file to import the public/private key pair into the Certificate store enabling WSMAN/PSRemoting with SSL using that thumbprint.
+
+**Note: Several solutions us SSL with WSMAN to get data using basic credentials which requires SSL by default
+
+## Enable-WSMANwithSSL Function
+
+This function will enable WSMAN/PSremoting on the remote machine if not enable and provided Access through vCenter and then install the PFX public/private key pair on that machine and configure the SSL Listener for WSMAN/PSremoting.
