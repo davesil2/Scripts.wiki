@@ -2,7 +2,11 @@
 
 The functions in this ps1 script are designed to be modular and reuable.  The functions are broken down into the following:
 
-## New-VMfromTemplate
+* New-VMfromTemplate
+* Add-VMtoDomain
+* Add-DisktoVM
+
+## New-VMfromTemplate Function
 
 This function provides a path to generate a VM with a consisten set of results.  In order to use this function there are some Pre-Setup components that are needed:
 
@@ -42,7 +46,44 @@ Some of the highlights:
 * Configure Keepalive
 * Configure Cron Jobs
 
-
-
 ### Customization Specs
 
+Customization Specs in VMware vCenter allow updating the template image to match the desired target VM.  There are several components expected from the cutomization spec that will by used in for this function:
+
+* Computer Name is Derived from the VM Name
+* There is only 1 Network Adapter Configuration
+
+Of course, you will need a Linux Customization Spec for Linux machines and a Windows Customization Spec for Windows machines.
+
+## Add-VMtoDomain Function
+
+While joining a machine to the domain is not a "hard" process, there are several steps that as a matter of standards are ideal:
+
+* Computer goes to correct OU
+* Computer Administrator Access assigned through AD group
+* Trust machine for delegation
+* Match Network Adapter to PortGroup Name
+
+### Computer goes to correct OU
+
+Often computers are joined to the domain and then either need to manually be moved to the correct OU or are left in the default OU where GPO is not applied or not applied properly.  Joining to the proper OU ensures that the Server gets the settings desired and the function allows you to specify the OU to place the Server in.
+
+### Computer Administrator Access assigned through AD group
+
+At discresion of the Administrators in the environment, this function will create an AD group (ideally specific to that server) and add the group to the administrators group on the local server.  This affords quick granting and removal of rights and if the naming convention is done well, quick identification of who has what rights.
+
+See [Group Naming Convention](./Group-Naming-Convention.md)
+
+### Trust machine for delegation
+
+This option simply allows the computer account to be trusted for delegation of kerberos credentials.  Be sure you understand the security implications when enabling.
+
+The major benefit here is that when using powershell remoting with kerberos authentication, network resources can still be accessed as the user you are connected to the session with.
+
+### Match Network Adapter to PortGroup Name
+
+This may seem like a novelty but can be helpful when identifying network adapters on the machine.
+
+## Add-DisktoVM Function
+
+As the name indicates, this will add a disk to a VM.  Certainly not a difficult task.  However, it does require interaction with the operating system as well as vCenter.  This function combines those into one command and includes cleanup of permissions on the disk.
