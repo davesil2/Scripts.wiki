@@ -50,6 +50,8 @@ Enable-WSMANwithSSL -ServerName 'SERVER01' `
 
 The example below is similar to the Simple Server Provisioning with the addition of doing this for 2 differen servers.
 
+Note the object array that also has an object array of disks that are stepped through in a foreach loop.
+
 ```Powershell
 $vCenterCreds = (Get-Credential 'administrator@domain.local')
 $ServerOSCreds = (Get-Credential 'administrator')
@@ -72,9 +74,14 @@ $Array += New-Object psobject -Property @{
     ADGroupAdminMembers=('User01','AdminGroup01');
     ADServerOUPath='OU=Servers,DC=domain,DC=local';
     ADGroupOUPath='OU=Groups,DC=domain,DC=local';
-    ServerDiskPath='E:\';
-    ServerDiskSizeGB=10;
+    Disks=(
+       [[PSCustomObject]@{
+          ServerDiskPath='E:\';
+          ServerDiskSize=10;
+       }]
+    )
 }
+
 $Array += New-Object psobject -Property @{
     vCenterFQDN='vcenter.domain.local';
     vCenterCluster='Cluster01';
@@ -87,8 +94,32 @@ $Array += New-Object psobject -Property @{
     ADGroupAdminMembers=('User02','AdminGroup02');
     ADServerOUPath='OU=Servers,DC=domain,DC=local';
     ADGroupOUPath='OU=Groups,DC=domain,DC=local';
-    ServerDiskPath='E:\';
-    ServerDiskSizeGB=10;
+    Disks=(
+       [[PSCustomObject]@{
+          ServerDiskPath='E:\';
+          ServerDiskSize=10;
+       }],
+       [[PSCustomObject]@{
+          ServerDiskPath='E:\MSSQL14.MSSQLSERVER';
+          ServerDiskSize=10;
+       }],
+       [[PSCustomObject]@{
+          ServerDiskPath='E:\SQLDATA01';
+          ServerDiskSize=20;
+       }],
+       [[PSCustomObject]@{
+          ServerDiskPath='E:\SQLLOGS01';
+          ServerDiskSize=10;
+       }],
+       [[PSCustomObject]@{
+          ServerDiskPath='E:\TDBDATA01';
+          ServerDiskSize=10;
+       }],
+       [[PSCustomObject]@{
+          ServerDiskPath='E:\TDBLOGS01';
+          ServerDiskSize=10;
+       }]
+    )
 }
 
 foreach ($Server -in $array) {
@@ -110,12 +141,14 @@ foreach ($Server -in $array) {
       -ADServerOUPath $Server.ADServerOUPath `
       -ADGroupOUPath $Server.ADGroupOUPath
 
-   Add-DisktoVM -vCenterFQDN $Server.vCenterFQDN `
-      -vCenterCreds $vCentercreds `
-      -DomainCreds $DomainCreds `
-      -ServerName $Server.ServerName `
-      -ServerDiskPath $Server.ServerDiskPath `
-      -ServerDiskSizeGB $Server.ServerDiskSizeGB
+   foreach ($disk in $server.disks) {
+      Add-DisktoVM -vCenterFQDN $Server.vCenterFQDN `
+         -vCenterCreds $vCentercreds `
+         -DomainCreds $DomainCreds `
+         -ServerName $Server.ServerName `
+         -ServerDiskPath $Server.ServerDiskPath `
+         -ServerDiskSizeGB $Server.ServerDiskSizeGB
+   }
 
    New-SSLCertificate -Name $Server.ServerName `
       -Template 'WebServer' `
