@@ -1,5 +1,3 @@
-# VM Provisioning Examples
-
 Check the function help for more details.  This is intended as a quick help to walk through some options.
 
 ## Simple Server Provisioning

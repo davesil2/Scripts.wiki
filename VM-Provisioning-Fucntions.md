@@ -1,5 +1,3 @@
-# VM Provisioning Functions
-
 The functions in this ps1 script are designed to be modular and reuable.  The functions are broken down into the following:
 
 * New-VMfromTemplate
