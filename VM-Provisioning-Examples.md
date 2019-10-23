@@ -9,6 +9,8 @@ $vCenterCreds = (Get-Credential 'administrator@domain.local')
 $ServerOSCreds = (Get-Credential 'administrator')
 $DomainCreds = (Get-Credential 'administrator@domain.local')
 
+Invoke-Expression ((Invoke-WebRequest -UseBasicParsing 'https://raw.githubusercontent.com/davesil2/Scripts/master/VM%20Provisioning%20Functions.ps1').content -join [environment]::newline)
+
 New-VMfromTemplate -vCenterFQDN 'vcenter.domain.local' `
    -vCenterCreds $vCenterCreds `
    -vCenterCluster 'Cluster01' `
@@ -58,6 +60,8 @@ $DomainCreds = (Get-Credential 'administrator@domain.local')
 $OutputRoot = 'C:\Certs'
 
 $Array = @()
+
+Invoke-Expression ((Invoke-WebRequest -UseBasicParsing 'https://raw.githubusercontent.com/davesil2/Scripts/master/VM%20Provisioning%20Functions.ps1').content -join [environment]::newline)
 
 $Array += New-Object psobject -Property @{
     vCenterFQDN='vcenter.domain.local';
