@@ -6,7 +6,7 @@ The functions in this ps1 script are designed to be modular and reuable.  The fu
 * New-SSLCertificate
 * Enable-WSMANwithSSL
 
-Each function is separated to allow segmented automation as needed.  See [VM Provisioning Examples](./VM-provisioning-Examples.md)
+Each function is separated to allow segmented automation as needed.  See [VM Provisioning Examples](https://github.com/davesil2/Scripts/wiki/VM-Provisioning-Examples)
 
 ## New-VMfromTemplate Function
 
@@ -74,7 +74,7 @@ Often computers are joined to the domain and then either need to manually be mov
 
 At discresion of the Administrators in the environment, this function will create an AD group (ideally specific to that server) and add the group to the administrators group on the local server.  This affords quick granting and removal of rights and if the naming convention is done well, quick identification of who has what rights.
 
-See [Group Naming Convention](./Group-Naming-Convention.md)
+See [Group Naming Convention](https://github.com/davesil2/Scripts/wiki/Group-Naming-Convention.md)
 
 ### Trust machine for delegation
 
