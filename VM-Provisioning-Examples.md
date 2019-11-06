@@ -61,7 +61,9 @@ $OutputRoot = 'C:\Certs'
 
 $Array = @()
 
+# Get Functions for provisioning
 Invoke-Expression ((Invoke-WebRequest -UseBasicParsing 'https://raw.githubusercontent.com/davesil2/Scripts/master/VM%20Provisioning%20Functions.ps1').content -join [environment]::newline)
+Invoke-Expression ((Invoke-WebRequest -UseBasicParsing 'https://raw.githubusercontent.com/davesil2/Scripts/master/Global%20Functions.ps1').content -join [environment]::newline)
 
 $Array += New-Object psobject -Property @{
     vCenterFQDN='vcenter.domain.local';

@@ -39,6 +39,10 @@ Functions Used are:
 * Enable-FSRMforSQL
 
 ``` PowerShell
+# Get Functions needed for provisioning
+Invoke-Expression ((Invoke-WebRequest -UseBasicParsing 'https://raw.githubusercontent.com/davesil2/Scripts/master/Global%20Functions.ps1').content -join [environment]::newline)
+Invoke-Expression ((Invoke-WebRequest -UseBasicParsing 'https://raw.githubusercontent.com/davesil2/Scripts/master/SQL%20Install%20and%20Config%20Functions.ps1').content -join [environment]::newline)
+
 $DomainCred = (Get-Credential 'administrator@domain.com')
 
 $ServerName = 'SQLSERVER01'
